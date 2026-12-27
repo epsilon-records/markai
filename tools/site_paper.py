@@ -20,7 +20,7 @@ REPO = "https://github.com/epsilon-records/markai"
 TITLE = "MarkAI in the native-AI ecosystem · MarkAI"
 DESCRIPTION = (
     "How Epsilon uses MarkAI, the instruction markup for Markdown, across "
-    "EpsilonKit, Epsilon Code, Epsilon CEO and a shared model router."
+    "EpsilonKit, Epsilon Code, CEO by Epsilon and a shared model router."
 )
 
 

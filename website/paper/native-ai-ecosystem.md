@@ -14,7 +14,7 @@ a command-line tool and a VS Code extension in the [markai
 repository](https://github.com/epsilon-records/markai), and then used the format
 and the repository as the hitching post for the agent tooling behind our own
 products. This paper describes what MarkAI is, the native-AI ecosystem it sits
-inside — EpsilonKit, Epsilon Code, Epsilon CEO, the budget-aware model router
+inside — EpsilonKit, Epsilon Code, CEO by Epsilon, the budget-aware model router
 and EpsilonKit ID — and how we actually use it: a crawler that carries out
 instructions in our repositories, an RSI self-improvement inbox, Pi bot tools, a
 self-starting adversarial code reviewer, and a classical, explainable model
@@ -82,9 +82,9 @@ this.
   [Orca](https://github.com/stablyai/orca), and it runs a long list of agent
   CLIs, including **Pi**, with structured chat and background helpers shown as
   rows. The Pi tools described below are written for exactly this harness.
-- **Epsilon Code** is our developer CLI and TUI. It and Epsilon CEO live in the
+- **Epsilon Code** is our developer CLI and TUI. It and CEO by Epsilon live in the
   [Epsilon monorepo](https://github.com/epsilon-records/epsilon).
-- **Epsilon CEO** is the control plane — the same monorepo, with the product
+- **CEO by Epsilon** is the control plane — the same monorepo, with the product
   site in
   [epsilon-ceo](https://github.com/epsilon-records/epsilon-ceo) and described
   there as "powered by EpsilonKit".
@@ -323,7 +323,7 @@ never let the automation merge itself.
 - Adversarial code review: [`tools/adversarial_review`](https://github.com/epsilon-records/markai/tree/main/tools/adversarial_review)
 - Budget-aware model router: [`tools/model_router`](https://github.com/epsilon-records/markai/tree/natehouk/model-router-classical/tools/model_router) (PR [#23](https://github.com/epsilon-records/markai/pull/23))
 - EpsilonKit: [epsilon-records/epsilonkit](https://github.com/epsilon-records/epsilonkit)
-- Epsilon Code and Epsilon CEO: [epsilon-records/epsilon](https://github.com/epsilon-records/epsilon)
+- Epsilon Code and CEO by Epsilon: [epsilon-records/epsilon](https://github.com/epsilon-records/epsilon)
 - EpsilonKit ID: [epsilon-records/epsilonkit-id](https://github.com/epsilon-records/epsilonkit-id)
 
 ---
