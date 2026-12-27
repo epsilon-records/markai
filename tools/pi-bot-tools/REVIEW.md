@@ -44,10 +44,10 @@ sha512-MiE3NO5Rx/b9waOtHjKyutQH39aPVHnS6i5aR1qx38mKu4XiTGrGO3Ohq24eGMntwFCY2/qNs
 Exa's hosted server is the only one found that works without an account under its
 documented terms and gave reliable answers. The others, with prices as of December 2026:
 
-| Service               | Price                                                         | Why not                                                          |
-| --------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Exa API with a key    | From $4 per 1,000 searches, with $10 of free usage per month  | Needs an account. The next step if the free limit is too low     |
-| Brave Search API      | $5 per 1,000 searches, with $5 of free usage per month        | Needs an account                                                 |
-| Parallel Search       | Free without an account for light use                         | Its docs ask for an account in production. A possible second one |
-| TinyFish              | Free                                                          | Needs a key                                                      |
-| DuckDuckGo HTML pages | Free                                                          | Blocks automated use often                                       |
+| Service               | Price                                                        | Why not                                                          |
+| --------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Exa API with a key    | From $4 per 1,000 searches, with $10 of free usage per month | Needs an account. The next step if the free limit is too low     |
+| Brave Search API      | $5 per 1,000 searches, with $5 of free usage per month       | Needs an account                                                 |
+| Parallel Search       | Free without an account for light use                        | Its docs ask for an account in production. A possible second one |
+| TinyFish              | Free                                                         | Needs a key                                                      |
+| DuckDuckGo HTML pages | Free                                                         | Blocks automated use often                                       |
