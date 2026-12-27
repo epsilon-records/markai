@@ -1,5 +1,7 @@
 # MarkAI Project
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/13644e39-181f-4a02-bc3a-51e4226f14f6/deploy-status)](https://app.netlify.com/projects/epsilon-markai/deploys) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 _AI Instruction Markup, inspired by Markdown and Built for Automation_
 
 **MarkAI** is a revolutionary tool that transforms mundane documentation into dynamic, interactive workflows — marrying the clarity of Markdown with the power of AI automation. Whether you're a developer, technical writer, or automation enthusiast, MarkAI turns static documents into engines of productivity and creativity.
