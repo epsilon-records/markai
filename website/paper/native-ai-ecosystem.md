@@ -15,7 +15,7 @@ repository](https://github.com/epsilon-records/markai), and then used the format
 and the repository as the hitching post for the agent tooling behind our own
 products. This paper describes what MarkAI is, the native-AI ecosystem it sits
 inside — EpsilonKit, Epsilon Code, Epsilon CEO, the budget-aware model router
-and EpsilonKit ID — and how we actually use it: a crawler that carries out
+and Epsilon ID — and how we actually use it: a crawler that carries out
 instructions in our repositories, an RSI self-improvement inbox, Pi bot tools, a
 self-starting adversarial code reviewer, and a classical, explainable model
 auto-router. We also say plainly what is finished, what is still rough, and what
@@ -93,7 +93,7 @@ this.
   in the markai repository, built under item 890. It is a classical policy, not
   a learned one: it scores candidate models, enforces per-task and per-run USD
   caps, and degrades instead of failing.
-- **[EpsilonKit ID](https://github.com/epsilon-records/epsilonkit-id)** is the
+- **[Epsilon ID](https://github.com/epsilon-records/epsilonkit-id)** is the
   account portal for `epsilonkit.id`, built with React, Vite and Clerk.
 
 MarkAI's role in that picture is twofold. It is the readable instruction
@@ -324,7 +324,7 @@ never let the automation merge itself.
 - Budget-aware model router: [`tools/model_router`](https://github.com/epsilon-records/markai/tree/natehouk/model-router-classical/tools/model_router) (PR [#23](https://github.com/epsilon-records/markai/pull/23))
 - EpsilonKit: [epsilon-records/epsilonkit](https://github.com/epsilon-records/epsilonkit)
 - Epsilon Code and Epsilon CEO: [epsilon-records/epsilon](https://github.com/epsilon-records/epsilon)
-- EpsilonKit ID: [epsilon-records/epsilonkit-id](https://github.com/epsilon-records/epsilonkit-id)
+- Epsilon ID: [epsilon-records/epsilonkit-id](https://github.com/epsilon-records/epsilonkit-id)
 
 ---
 
