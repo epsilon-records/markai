@@ -229,7 +229,7 @@ class EnvLedger:
     """A read-only ledger backed by named environment variables.
 
     The names come from the config's quota sources. A truthy exhaustion flag
-    (or a non-positive credit balance) marks the quota spent. Only the flag is
+    (or a non-positive account balance) marks the quota spent. Only the flag is
     read; a key value is never loaded, recorded or logged.
     """
 

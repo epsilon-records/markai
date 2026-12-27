@@ -164,7 +164,7 @@ Review a dry-run report first. A dry run needs no OpenRouter key.
    Otherwise a request for zero data retention can also use hosts that keep prompts to
    prevent abuse.
 3. [Create a key](https://openrouter.ai/settings/keys) only for the crawler, with a
-   credit limit that resets monthly. Daily runs at the default limits cost at most $31
+   spending limit that resets monthly. Daily runs at the default limits cost at most $31
    a month. Do not reuse a key from another tool.
 4. Store the key as a systemd credential:
 

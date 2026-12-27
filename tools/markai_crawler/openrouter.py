@@ -312,7 +312,7 @@ def _classify(status, headers, error, settings):
     if status == 402:
         if "openrouter_in_flight_budget" in codes and delay is not None:
             return _Failure(f"{text}. Earlier requests are still being billed.", True, delay)
-        return _Failure(f"{text}. The key's spending limit or the account's credit is used up.")
+        return _Failure(f"{text}. The key's spending limit or the account's balance is used up.")
     if status == 403 and any(code.endswith(("_budget", "_limit")) for code in codes):
         return _Failure(f"{text}. A spending limit of the key or workspace is reached.")
     if status == 403:
