@@ -1,0 +1,97 @@
+{
+  "origin": {
+    "version": 1,
+    "sessionId": "ad679671-f2fe-462a-9717-03058a70de9f",
+    "model": "claude-opus-5-6",
+    "agent": "claude-code",
+    "promptCount": 1,
+    "promptTextWithheld": true,
+    "filesRead": [
+      "public/og.png",
+      "public/social-card.png"
+    ],
+    "prompts": [
+      {
+        "index": 0,
+        "agent": "claude-code",
+        "model": "claude-opus-5-6",
+        "files": [
+          "Dashboard.jsx",
+          "ProfileView.jsx",
+          "README.md",
+          "db/schema.sql",
+          "docs/api-versioning.md",
+          "docs/i18n.md",
+          "docs/parity.md",
+          "docs/preferences.md",
+          "index.html",
+          "lib/i18n.mjs",
+          "lib/seo.js",
+          "main.jsx",
+          "public/404.html",
+          "public/humans.txt",
+          "public/llms-full.txt",
+          "public/llms.txt",
+          "public/site.webmanifest",
+          "test-seo.mjs"
+        ],
+        "treeSha": "c2b081b1336dd48d00bb9903edf6243563813920"
+      }
+    ],
+    "tokensUsed": 25003,
+    "costUsd": 4.2694,
+    "durationMs": 12112547,
+    "linesAdded": 6,
+    "linesRemoved": 6,
+    "originUrl": "https://getorigin.io/sessions/ad679671-f2fe-462a-9717-03058a70de9f",
+    "timestamp": "2026-12-27T20:33:00.292Z"
+  },
+  "attribution_record": {
+    "schema_version": "1.0",
+    "revision": {
+      "vcs": "git",
+      "id": "d5c3f28172905d958a8b46ee48b161a92bd58b6a",
+      "diff_stats": {
+        "lines_added": 6,
+        "lines_removed": 6
+      }
+    },
+    "attribution_level": "commit",
+    "recorded_at": "2026-12-27T20:33:00.292Z",
+    "producer": {
+      "name": "origin-cli",
+      "version": "0.20261226.1911"
+    },
+    "contributions": [
+      {
+        "evidence": "session_capture",
+        "agent": {
+          "id": "claude-code"
+        },
+        "model": {
+          "id": "claude-opus-5-6"
+        },
+        "session": {
+          "id": "ad679671-f2fe-462a-9717-03058a70de9f",
+          "reference_uri": "https://getorigin.io/sessions/ad679671-f2fe-462a-9717-03058a70de9f",
+          "started_at": "2026-12-27T17:11:07.608Z",
+          "duration_ms": 12112684,
+          "prompt_count": 1,
+          "usage": {
+            "tokens": {
+              "input": 54,
+              "output": 24949,
+              "cache_read": 2337816,
+              "cache_write": 247649
+            },
+            "cost": {
+              "amount": "4.2694",
+              "currency": "USD",
+              "basis": "estimated"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
