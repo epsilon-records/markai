@@ -4,6 +4,7 @@ import json
 import logging
 import re
 from collections.abc import Iterable
+from dataclasses import dataclass
 
 _ALIASES = {"prio": "preempt", "lock": "locked", "sec": "security"}
 _COMMAND = re.compile(r"/[\w-]+")
@@ -83,29 +84,38 @@ def _block_end(directives):
     return None
 
 
-def _register_definition(args, definitions, line):
+@dataclass(frozen=True)
+class Diagnostic:
+    line: int
+    message: str
+
+    def __str__(self):
+        return f"Line {self.line}: {self.message}"
+
+
+def _register_definition(args, definitions, line, warn):
     definition = _command(args.strip())
     if not definition or not args.startswith((" ", "\t")):
-        logging.warning("Line %d: invalid definition", line)
+        warn(line, "invalid definition")
         return False
     name = definition["command"]
     if name in definitions:
-        logging.warning("Line %d: duplicate definition for %s", line, name)
+        warn(line, f"duplicate definition for {name}")
         return False
     definitions[name] = definition["attributes"]
     return True
 
 
-def _resolve(text, definitions, line):
+def _resolve(text, definitions, line, warn):
     instruction = parse_instruction_line(text)
     if not instruction:
-        logging.warning("Line %d: malformed or unmatched directive", line)
+        warn(line, "malformed or unmatched directive")
         return None
     name = instruction["command"]
     if name == "include":
         return instruction
     if name not in definitions:
-        logging.warning("Line %d: undefined command %s", line, name)
+        warn(line, f"undefined command {name}")
         return None
 
     # Preserve the definition's spelling and value even across aliases.
@@ -125,12 +135,20 @@ def parse_document(source: Iterable[str]):
     return [item for kind, item, _, _ in located if kind == "instruction"], remaining
 
 
-def locate_directives(source: Iterable[str]):
+def locate_directives(source: Iterable[str], *, diagnostics: list[Diagnostic] | None = None):
     """Parse a document and keep the position of every accepted directive.
 
     Return (located, remaining). Each located entry is (kind, item, first, last)
     with kind "definition" or "instruction" and 1-based inclusive line numbers.
+    Supply a list to collect diagnostics instead of logging v1 warnings.
     """
+
+    def warn(line, message):
+        if diagnostics is None:
+            logging.warning("Line %d: %s", line, message)
+        else:
+            diagnostics.append(Diagnostic(line, message))
+
     lines = list(source)
     directives = _directives(lines)
     located = []
@@ -144,25 +162,25 @@ def locate_directives(source: Iterable[str]):
             kind, args = block.groups()
             end = _block_end(directives)
             if end is None:
-                logging.warning("Line %d: missing @ai:end", start + 1)
+                warn(start + 1, "missing @ai:end")
                 break
             if kind in ("def", "define"):
-                if not _register_definition(args, definitions, start + 1):
+                if not _register_definition(args, definitions, start + 1, warn):
                     continue
                 kind, item = "definition", _command(args.strip())
             else:
                 try:
                     data = json.loads("\n".join(lines[start + 1 : end]))
                 except (ValueError, RecursionError):
-                    logging.warning("Line %d: invalid JSON", start + 1)
+                    warn(start + 1, "invalid JSON")
                     continue
                 if args or not isinstance(data, dict):
-                    logging.warning("Line %d: expected %s object", start + 1, kind)
+                    warn(start + 1, f"expected {kind} object")
                     continue
                 item = {"command": kind, "attributes": {}, "data": data}
                 kind = "instruction"
         else:
-            kind, item = "instruction", _resolve(text, definitions, start + 1)
+            kind, item = "instruction", _resolve(text, definitions, start + 1, warn)
             if not item:
                 continue
 

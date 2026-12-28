@@ -1,11 +1,13 @@
 """Offline behavior and source fidelity of the opt-in reviewer."""
 
+import logging
 import socket
 from pathlib import Path
 
 import pytest
 
 from ma import core
+from ma.parser import Diagnostic, locate_directives
 from ma.review import compare, edit, main, preview, search
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -33,6 +35,61 @@ def test_preview_is_inert(tmp_path, monkeypatch):
     assert "command is not on the allowlist" in rows
     assert not list(tmp_path.iterdir())
     assert compare(source, source) == "No reader changes"
+
+
+def test_structured_diagnostics_preserve_v1_results_and_warnings(caplog):
+    lines = [
+        "@ai:def bad",
+        "@ai:end",
+        "@ai:def /x",
+        "@ai:end",
+        "@ai:def /x",
+        "@ai:end",
+        "@ai: /x",
+        "@ai: /undefined",
+        "@ai:end",
+        "@ai:setup",
+        "invalid",
+        "@ai:end",
+        "@ai:cmd",
+        "[]",
+        "@ai:end",
+        "@ai:def /unfinished",
+    ]
+    diagnostics = []
+    result = locate_directives(lines, diagnostics=diagnostics)
+    assert not caplog.records
+    assert diagnostics == [
+        Diagnostic(1, "invalid definition"),
+        Diagnostic(5, "duplicate definition for /x"),
+        Diagnostic(8, "undefined command /undefined"),
+        Diagnostic(9, "malformed or unmatched directive"),
+        Diagnostic(10, "invalid JSON"),
+        Diagnostic(13, "expected cmd object"),
+        Diagnostic(16, "missing @ai:end"),
+    ]
+    assert locate_directives(lines) == result
+    assert caplog.messages == [str(d) for d in diagnostics]
+
+
+@pytest.mark.parametrize("mode", ["default", "error", "disabled"])
+def test_diagnostics_do_not_depend_on_logging(mode):
+    root = logging.getLogger()
+    level, disabled = root.level, root.manager.disable
+    try:
+        root.setLevel(logging.ERROR if mode == "error" else logging.WARNING)
+        logging.disable(logging.CRITICAL if mode == "disabled" else logging.NOTSET)
+        settings = root.level, root.manager.disable, tuple(root.filters)
+        invalid = DOC + "\n@ai: /undefined"
+        assert preview(invalid) == ["warning: Line 6: undefined command /undefined", *preview(DOC)]
+        with pytest.raises(ValueError, match="resolve parser warnings"):
+            edit(invalid.encode(), 4, "label", "new", scope="call")
+        valid = edit(DOC.encode(), 4, "label", "new", scope="call")
+        assert valid.changed == DOC.replace("old", "new").encode()
+        assert (root.level, root.manager.disable, tuple(root.filters)) == settings
+    finally:
+        root.setLevel(level)
+        logging.disable(disabled)
 
 
 def test_readers_disagree():

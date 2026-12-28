@@ -2,9 +2,7 @@
 
 import hashlib
 import json
-import logging
 import posixpath
-from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 from ma.parser import locate_directives
@@ -56,33 +54,13 @@ def split_lines(text):
     return text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
 
 
-@contextmanager
-def _parser_warnings():
-    """Collect the parser's root-logger warnings instead of printing them."""
-    messages = []
-
-    class Collect(logging.Filter):
-        def filter(self, record):
-            if record.levelno == logging.WARNING and record.module == "parser":
-                messages.append(record.getMessage())
-                return False
-            return True
-
-    root, collector = logging.getLogger(), Collect()
-    root.addFilter(collector)
-    try:
-        yield messages
-    finally:
-        root.removeFilter(collector)
-
-
 def parse_text(text):
     """Return located directives and parser warnings for one document."""
     if "@ai:" not in text:
         return [], []
-    with _parser_warnings() as messages:
-        located, _ = locate_directives(split_lines(text))
-    return located, messages
+    diagnostics = []
+    located, _ = locate_directives(split_lines(text), diagnostics=diagnostics)
+    return located, [str(diagnostic) for diagnostic in diagnostics]
 
 
 def resolve(files, commit, repository, limits, edited=None):
