@@ -5,6 +5,9 @@ The `ma process` command and the Python-Markdown extension share a
 `ma process examples/test.ma` from the repository root to try it. This example
 writes a timestamp to `.markai/LAST_SYNC.txt` in the working directory.
 
+For opt-in, offline previews, reversible edits and cited search, see the
+[reviewer guide](REVIEW.md).
+
 ## Commands and definitions
 
 ```plaintext
