@@ -1,5 +1,17 @@
 # Contributing
 
+## First contribution
+
+Try an example or suggest a clearer explanation. Search existing issues first.
+For a language change, discuss the expected behavior and compatibility before
+implementing it. Include a small input and expected output in your pull request,
+along with the checks you ran and anything you could not verify.
+
+See the [Epsilon contribution guide](https://github.com/epsilon-records/.github/blob/main/CONTRIBUTING.md)
+and [Engineering handbook](https://madebyepsilon.com/handbook/engineering/).
+Follow the checks below for MarkAI. Report vulnerabilities
+[privately](https://github.com/epsilon-records/.github/blob/main/SECURITY.md).
+
 ## Checks
 
 One command runs every formatter, linter and static analyser. CI runs the same one on
